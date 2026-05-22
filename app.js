@@ -1,8 +1,8 @@
 const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
 
-const uuid = crypto.randomUUID();
-
-const FILE_NAME = "tasks.json";
+const FILE_NAME = path.join(__dirname, "tasks.json");
 
 const STATUS = {
   TODO: "todo",
@@ -38,7 +38,7 @@ function addTask(description, taskStatus = STATUS.TODO) {
   const tasks = loadTasks();
 
   const task = {
-    id: uuid,
+    id: crypto.randomUUID(),
     description,
     status: taskStatus,
     createdAt: new Date().toISOString(),
